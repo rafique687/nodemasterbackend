@@ -1,0 +1,16 @@
+const express = require("express");
+const router = express.Router();
+
+const userController = require("../controllers/userController");
+
+router.post("/build", userController.build);
+router.post("/register", userController.register);
+
+router.post("/login", userController.login);
+
+router.get("/profile", userController.getProfile);
+router.get("/alluser",userController.getallusers);
+router.patch("/:id", userController.updateStatus);
+router.delete("/:id",userController.deleteUser);
+
+module.exports = router;
